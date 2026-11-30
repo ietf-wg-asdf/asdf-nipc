@@ -2744,7 +2744,7 @@ The following OpenAPI models define a few example extensions to the NIPC API.
 ~~~
 {: sourcecode-markers="true" sourcecode-name="Extension-EventConditional.yaml"}
 
-## NIPC API property extensions
+## NIPC API transmit extension
 
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-Transmit.yaml}
