@@ -1014,7 +1014,7 @@ HTTP/1.1 204 No Content
 
 ### Get status of one or more events
 
-Method: `GET /devices/{id}/events{?instanceId*}`
+Method: `GET /devices/{id}/events{?instanceId}`
 
 Description: Get the status of one or more events on a specific device
 
@@ -1024,7 +1024,7 @@ Parameters:
 
 Query Parameters:
 
- - instanceId: a comma separated list of event instance IDs to filter by (optional)
+ - instanceId: an optional event instance ID or a comma-separated list of event instance IDs to filter by.
 
 Response:
 The response must be an array of events, each containing an instanceID and an event.
@@ -1400,7 +1400,7 @@ HTTP/1.1 204 No Content
 
 Method: `GET /devices/{id}/triggers{?instanceId}`
 
-Description: Get the installed triggers for a devices, or a specific trigger when specifying an instanceId.
+Description: Get installed triggers for a device, optionally filtered by trigger instance ID.
 
 Parameters:
 
@@ -1408,7 +1408,7 @@ Parameters:
 
 Query Parameters:
 
- - instanceId: an InstanceID, or comma separated list of event instance IDs to filter by (optional)
+ - instanceId: an optional trigger instance ID or a comma-separated list of trigger instance IDs to filter by.
  - If no query parameter is supplied, then all triggers for the device must be retrieved
 
 Response:
@@ -1509,7 +1509,7 @@ HTTP/1.1 204 No Content
 
 Method: `GET /groups/{id}/triggers{?instanceId}`
 
-Description: Get the installed triggers for a group of devices, or a specific trigger when specifying an instanceId.
+Description: Get installed triggers for a group of devices, optionally filtered by trigger instance ID.
 
 Parameters:
 
@@ -1517,7 +1517,7 @@ Parameters:
 
 Query Parameters:
 
- - instanceId: an InstanceID, or comma separated list of event instance IDs to filter by (optional)
+ - instanceId: an optional trigger instance ID or a comma-separated list of trigger instance IDs to filter by.
  - If no query parameter is supplied, then all triggers for the group of devices must be retrieved
 
 Response:
