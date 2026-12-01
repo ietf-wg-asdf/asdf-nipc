@@ -52,18 +52,20 @@ informative:
     author:
       - org: OASIS
     date: 2019-03-07
-  BLE53:
-    title: Bluetooth Core Specification, Version 5.3
+  BLE70:
+    title: Bluetooth Core Specification Version 7.0
+    target: https://www.bluetooth.com/specifications/specs/core-specification-7-0/
     author:
-      -
-        org: Bluetooth SIG
-    date: 2021
-  Zigbee22:
-    title: Zigbee Specification, Version 22 1.0
+      - org: Bluetooth SIG
+    date: 2026-11-02
+  ZigbeeR232:
+    title: Zigbee Specification
+    target: https://csa-iot.org/wp-content/uploads/2025/11/docs-06-3474-23-csg-zigbee-specificationR23.2_clean.pdf
     author:
-      -
-        org: Connectivity Standards Alliance
-    date: 2017
+      - org: Connectivity Standards Alliance
+    date: 2025-11-10
+    seriesinfo:
+      CSA: Document 05-3474-23 (Revision R23.2)
   Gatt-REST-API:
     title: A RESTful API used to access data in devices using the functionality defined in the Bluetooth GATT profile
     target: https://www.bluetooth.com/bluetooth-resources/gatt-rest-api/
@@ -89,7 +91,7 @@ This document describes an API that allows applications to perform operations ag
 
 ## Motivation
 
-Low‑power sensors, actuators, and other connected devices deployed for building management, healthcare, workplace, manufacturing, logistics, and hospitality use cases are often resource and battery constrained. Many lack native IP connectivity and instead attach via heterogeneous non‑IP operational networks. Common non‑IP protocols include BLE {{BLE53}} and Zigbee {{Zigbee22}}. When IP is available, constrained application protocols such as CoAP {{?RFC7252}} may be used. These devices still need to exchange data with IP‑based applications. Accordingly, applications on the IP network obtain telemetry from and issue operations to such devices through an application‑layer gateway. This gateway bridges the application network and one or more separate operational networks where devices are connected, allowing applications on the IP network to perform operations on devices connected to these other operational networks.
+Low‑power sensors, actuators, and other connected devices deployed for building management, healthcare, workplace, manufacturing, logistics, and hospitality use cases are often resource and battery constrained. Many lack native IP connectivity and instead attach via heterogeneous non‑IP operational networks. Common non‑IP protocols include BLE {{BLE70}} and Zigbee {{ZigbeeR232}}. When IP is available, constrained application protocols such as CoAP {{?RFC7252}} may be used. These devices still need to exchange data with IP‑based applications. Accordingly, applications on the IP network obtain telemetry from and issue operations to such devices through an application‑layer gateway. This gateway bridges the application network and one or more separate operational networks where devices are connected, allowing applications on the IP network to perform operations on devices connected to these other operational networks.
 
 ~~~~~ aasvg
 
