@@ -2486,6 +2486,8 @@ Implementers also need to consider authentication choices coupled with OAuth bea
 
 This section provides guidance to the Internet Assigned Numbers Authority (IANA) regarding registration of values related to NIPC, in accordance with {{!RFC8126}}.
 
+For registries defined in this document that use the Specification Required policy, designated experts should verify that each request provides all required fields, that its identifier does not conflict with existing entries, and that a permanent, publicly available specification provides enough detail for independent implementations to interoperate.
+
 ## Media Type Registration {#iana-media-types}
 
 IANA is requested to add the following media type to the "Media Types" registry {{!IANA.media-types}}. This document registers the "application/nipc+json" media type for messages of the NIPC APIs defined in this document carrying parameters encoded in JSON.
@@ -2557,7 +2559,9 @@ The registry must contain following attributes:
 - Extension URI
 - Extension name
 - Description
-- Openapi model describing the extension. This model must be reviewed by an expert.
+- OpenAPI model describing the extension.
+
+The designated expert should check that the extension follows {{apiextensions}} and that the OpenAPI model and specification agree on the registered URI, HTTP methods, parameters, and request and response formats. The expert should also check that the specification addresses security considerations specific to the extension.
 
 Following API extensions are described in this document:
 
@@ -2588,6 +2592,8 @@ The registry must contain the following attributes:
 - Description: A brief description of the subscription type
 - CDDL Definition: Reference to the CDDL structure defining the subscription data
 - Reference: Document defining the subscription type
+
+The designated expert should verify that the CDDL uses the registered type name as the key in the subscription choice and defines its payload.
 
 IANA is requested to register the following initial entries:
 
@@ -2620,6 +2626,8 @@ The registry must contain the following attributes:
 - Description: A brief description of the protocol type
 - Reference: Document defining the protocol type
 
+The designated expert should verify that the referenced specification defines the schema and semantics for the registered `protocolInformation` key.
+
 IANA is requested to register the following initial entries:
 
 | Protocol Name | Description                              | Reference     |
@@ -2637,6 +2645,8 @@ The registration policy for this registry is Specification Required {{!RFC8126}}
 Registrations MUST use the prefix "[](https://www.iana.org/assignments/nipc-problem-types#)" for the type URI.
 
 The registration requests MUST use the template defined in {{Section 4.2 of RFC9457}}.
+
+The designated expert should verify that the specification defines when the problem type is used and that its meaning is distinct from existing problem types.
 
 IANA is requested to register the following URIs in the "NIPC Problem Type"
 registry:
