@@ -198,7 +198,7 @@ capitals, as shown here.
  - CBOR: Concise Binary Object Representation; compact binary data format.
  - CDDL: Concise Data Definition Language; schema language for CBOR data.
  - JSON: JavaScript Object Notation; text encoding used for API payloads.
- - Access Point (AP): Network element with a radio interface communicating with devices.
+ - Access Point (AP): Network element that communicates with devices over a wired or wireless interface.
 
 # Architecture
 
