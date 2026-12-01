@@ -2457,11 +2457,13 @@ NIPC does not provide any payload encryption mechanism. If payload encryption is
 
 ## TLS Support Considerations
 
-NIPC MUST run on top of a transport-layer security mechanism such as TLS. When leveraging TLS, the NIPC gateway MUST support TLS 1.2 {{!RFC5246}} and TLS 1.3 {{!RFC8446}} and MAY support additional transport-layer mechanisms.  When using TLS, the client MUST perform a TLS/SSL server identity check, per {{!RFC6125}}.  Implementation security considerations for TLS can be found in {{!RFC7525}}.
+NIPC MUST run on top of a transport-layer security mechanism such as TLS. When TLS is used for the NIPC API, clients and gateways MUST support TLS 1.3 {{!RFC9846}} and use it by default, as specified in {{Section 4 of ?RFC9852}}. See {{?RFC9325}} for additional TLS security guidance.
+
+The TLS client MUST authenticate the server. When TLS uses certificates, the client MUST validate the server's certification path per {{Section 6 of !RFC5280}} and verify the server's identity per {{!RFC9525}}. This also applies when the gateway acts as a TLS client to a webhook, WebSocket server, or external MQTT broker. If the registration supplies `serverCACert` for a webhook or WebSocket server, or `brokerCACert` for an MQTT broker, the gateway MUST use that CA certificate as the trust anchor for the corresponding server ({{register-data-app}}). Otherwise, it uses its configured trust anchors.
 
 ## HTTP Considerations
 
-NIPC runs on top of HTTP and is thus subject to the security considerations of HTTP {{Section 9 of !RFC7230}}.
+NIPC runs over HTTP, so the security considerations in {{Section 17 of !RFC9110}} apply.
 
 ## Authorization Considerations
 
