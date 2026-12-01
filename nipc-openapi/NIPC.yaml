@@ -1,25 +1,20 @@
-# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
 openapi: 3.0.3
 info:
-  title: Non IP Device Control (NIPC) API
+  title: An Application Layer Interface for Non-Internet-connected Physical Components (NIPC)
   description: |-
     This API specifies RESTful application layer interface for
     gateways providing operations against non-IP devices. The
     described interface is extensible. The examples includes
     leverage Bluetooth Low Energy and Zigbee as they are commonly
     deployed.
-  termsOfService: http://swagger.io/terms/
   contact:
     email: bbrinckm@cisco.com
-  license:
-    name: TBD
-    url: TBD
   version: 0.22.0
 externalDocs:
   description: NIPC IETF draft
   url: https://datatracker.ietf.org/doc/draft-ietf-asdf-nipc/
 servers:
-  - url: "{gw_host}/nipc/draft-22"
+  - url: "https://{gw_host}/nipc/draft-22"
     variables:
       gw_host:
         default: localhost
@@ -78,10 +73,10 @@ paths:
         description: |-
           The SDF property name that needs to be written to.
         required: false
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
-          example: "https://example.com/heartrate#/sdfObject/thermostat/sdfProperty/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
       requestBody:
         description: |-
           When `propertyName` is provided, the request body MAY use any media
@@ -143,12 +138,12 @@ paths:
         in: query
         description: Properties to be read
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: array
           items:
             type: string
-            example: "https://example.com/heartrate#/sdfObject/thermostat/sdfProperty/temperature"
+            example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
       responses:
         '200':
           description: Success
@@ -199,7 +194,7 @@ paths:
         in: query
         description: event that needs to be enabled
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -278,8 +273,10 @@ paths:
       - name: instanceId
         in: query
         description: |-
-          Instance ID of the events that need to be filtered
+          Event instance IDs to filter by, serialized as a comma-separated list.
         required: false
+        style: form
+        explode: false
         schema:
           type: array
           items:
@@ -327,7 +324,7 @@ paths:
         in: query
         description: event that needs to be enabled
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -455,7 +452,7 @@ paths:
         in: query
         description: action that needs to be performed
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfAction/start"
@@ -555,7 +552,7 @@ paths:
         in: query
         description: action that needs to be performed
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfAction/start"
@@ -653,7 +650,7 @@ paths:
         description: |-
           The SDF global name of the event that will trigger this action
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -686,10 +683,10 @@ paths:
     get:
       tags:
         - NIPC trigger APIs
-      summary: Get information about a trigger or all triggers
+      summary: Get installed triggers for a device
       description: |-
-        Get information about a trigger for a device or all triggers 
-        if none specified
+        Get installed triggers for a device, optionally filtered by
+        trigger instance ID.
       operationId: GetDeviceTrigger
       parameters:
       - name: id
@@ -703,12 +700,16 @@ paths:
       - name: instanceId
         in: query
         description: |-
-          instance id of the trigger that needs to be checked
+          Trigger instance IDs to filter by, serialized as a comma-separated list.
         required: false
+        style: form
+        explode: false
         schema:
-          type: string
-          format: uuid
-          example: 02ee282c-8915-4b2e-bbd2-88966773134a
+          type: array
+          items:
+            type: string
+            format: uuid
+            example: 02ee282c-8915-4b2e-bbd2-88966773134a
       responses:
         '200':
           description: Success, action is active
@@ -782,7 +783,7 @@ paths:
         description: |-
           The SDF global name of the event that will trigger this action
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -814,10 +815,10 @@ paths:
     get:
       tags:
         - NIPC trigger APIs
-      summary: Get information about a trigger or all triggers
+      summary: Get installed triggers for a group of devices
       description: |-
-        Get information about a trigger or all triggers 
-        if none specified
+        Get installed triggers for a group of devices, optionally filtered
+        by trigger instance ID.
       operationId: GetGroupTrigger
       parameters:
       - name: id
@@ -831,12 +832,16 @@ paths:
       - name: instanceId
         in: query
         description: |-
-          instance id of the trigger that needs to be checked
+          Trigger instance IDs to filter by, serialized as a comma-separated list.
         required: false
+        style: form
+        explode: false
         schema:
-          type: string
-          format: uuid
-          example: 02ee282c-8915-4b2e-bbd2-88966773134a
+          type: array
+          items:
+            type: string
+            format: uuid
+            example: 02ee282c-8915-4b2e-bbd2-88966773134a
       responses:
         '200':
           description: Success, action is active
@@ -1133,7 +1138,7 @@ paths:
             sdfName can be a reference to an sdfThing or sdfObject.
             If omitted, all registered model references are returned.
           required: false
-          allowReserved: true
+          allowReserved: false
           schema:
             type: string
             example: "https://example.com/heartrate#/sdfObject/healthsensor"
@@ -1171,7 +1176,7 @@ paths:
           description: |-
             sdfName can be a reference to an sdfThing or sdfObject
           required: true
-          allowReserved: true
+          allowReserved: false
           schema:
             type: string
             example: "https://example.com/heartrate#/sdfObject/healthsensor"
@@ -1391,7 +1396,7 @@ components:
       properties:
         property:
           type: string
-          example: "https://example.com/heartrate#/sdfObject/thermostat/sdfProperty/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
 
 ## A value
     Value:
