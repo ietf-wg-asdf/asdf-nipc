@@ -79,9 +79,10 @@ paths:
           example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
       requestBody:
         description: |-
-          The value to be written to the property or properties.
-          If multiple properties are specified, the request body
-          should be application/nipc+json.
+          When `propertyName` is provided, the request body MAY use any media
+          type appropriate to the property value. When `propertyName` is
+          omitted, the request body MUST be an `application/nipc+json` array
+          of property updates.
         content:
           application/nipc+json:
             schema:

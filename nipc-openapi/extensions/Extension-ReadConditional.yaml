@@ -232,7 +232,7 @@ components:
           properties:
             maxRepeat:
               description: |-
-                maximum time the conditional read should repeat
+                maximum duration for repeating the conditional read
                 (default 5, max 10)
               type: integer
               example: 5
