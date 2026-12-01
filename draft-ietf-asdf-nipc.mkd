@@ -167,7 +167,7 @@ capitals, as shown here.
    document.
  - NIPC gateway: An application layer gateway that implements the NIPC
    interface.
- - SDF: Semantic Device Format, a standardized format to describe devices
+ - SDF: Semantic Definition Format, a standardized format to describe devices
    and their interaction models, as defined in {{-sdf}}.
  - SDF Affordance: An interaction point on a device as defined in an SDF
    model. Examples of affordances are properties, actions, and events.
