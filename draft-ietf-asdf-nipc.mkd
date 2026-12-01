@@ -46,18 +46,26 @@ normative:
   I-D.ietf-asdf-sdf-protocol-mapping: sdf-protocol-mapping
 
 informative:
-  BLE53:
-    title: Bluetooth Core Specification, Version 5.3
+  MQTT5:
+    title: MQTT Version 5.0
+    target: https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html
     author:
-      -
-        org: Bluetooth SIG
-    date: 2021
-  Zigbee22:
-    title: Zigbee Specification, Version 22 1.0
+      - org: OASIS
+    date: 2019-03-07
+  BLE70:
+    title: Bluetooth Core Specification Version 7.0
+    target: https://www.bluetooth.com/specifications/specs/core-specification-7-0/
     author:
-      -
-        org: Connectivity Standards Alliance
-    date: 2017
+      - org: Bluetooth SIG
+    date: 2026-11-02
+  ZigbeeR232:
+    title: Zigbee Specification
+    target: https://csa-iot.org/wp-content/uploads/2025/11/docs-06-3474-23-csg-zigbee-specificationR23.2_clean.pdf
+    author:
+      - org: Connectivity Standards Alliance
+    date: 2025-11-10
+    seriesinfo:
+      CSA: Document 05-3474-23 (Revision R23.2)
   Gatt-REST-API:
     title: A RESTful API used to access data in devices using the functionality defined in the Bluetooth GATT profile
     target: https://www.bluetooth.com/bluetooth-resources/gatt-rest-api/
@@ -65,6 +73,12 @@ informative:
       -
         org: Bluetooth SIG
     date: 2017
+  OpenAPI:
+    title: OpenAPI Specification v3.0.3
+    target: https://spec.openapis.org/oas/v3.0.3.html
+    author:
+      - org: OpenAPI Initiative
+    date: 2020-02-20
 ...
 
 --- abstract
@@ -77,7 +91,7 @@ This document describes an API that allows applications to perform operations ag
 
 ## Motivation
 
-Low-power sensors, actuators, and other connected devices deployed for building management, healthcare, workplace, manufacturing, logistics, and hospitality use cases are often resource and battery constrained. Many lack native IP connectivity and instead attach via heterogeneous non-IP operational networks. Common non-IP protocols include BLE {{BLE53}} and Zigbee {{Zigbee22}}. When IP is available, constrained application protocols such as CoAP {{?RFC7252}} may be used. These devices still need to exchange data with IP-based applications. Accordingly, applications on the IP network obtain telemetry from and issue operations to such devices through an application-layer gateway. This gateway bridges the application network and one or more separate operational networks where devices are connected, allowing applications on the IP network to perform operations on devices connected to these other operational networks.
+Low-power sensors, actuators, and other connected devices deployed for building management, healthcare, workplace, manufacturing, logistics, and hospitality use cases are often resource and battery constrained. Many lack native IP connectivity and instead attach via heterogeneous non-IP operational networks. Common non-IP protocols include BLE {{BLE70}} and Zigbee {{ZigbeeR232}}. When IP is available, constrained application protocols such as CoAP {{?RFC7252}} may be used. These devices still need to exchange data with IP-based applications. Accordingly, applications on the IP network obtain telemetry from and issue operations to such devices through an application-layer gateway. This gateway bridges the application network and one or more separate operational networks where devices are connected, allowing applications on the IP network to perform operations on devices connected to these other operational networks.
 
 ~~~~~ aasvg
 
@@ -191,9 +205,9 @@ capitals, as shown here.
  - Device ID / Group ID: UUID identifying a device or a group of devices.
  - UUID: Universally unique identifier (128-bit).
  - Data Application / Data App: Registered application receiving streamed event data.
- - MQTT: Publish/subscribe messaging protocol used for streaming.
+ - MQTT: Publish/subscribe messaging protocol used for streaming {{MQTT5}}.
  - Webhook: HTTP callback endpoint for push delivery.
- - Websocket: Bidirectional TCP-based message channel over HTTP.
+ - WebSocket: Bidirectional message channel established with an HTTP handshake {{!RFC6455}}.
  - Publish/Subscribe Interface: Streaming channel for events (CBOR-encoded payloads).
  - CBOR: Concise Binary Object Representation; compact binary data format.
  - CDDL: Concise Data Definition Language; schema language for CBOR data.
@@ -2462,16 +2476,15 @@ Deployments MAY further refine authorization at per-API or per-affordance granul
 
 ### Authorization Token/Bearer Token/Cookie Considerations
 
-When using authorization tokens such as those issued by OAuth 2.0 {{!RFC6749}}, implementers MUST take into account threats and countermeasures as documented in {{Section 8 of !RFC7521}}.
+OAuth 2.0 {{?RFC6749}} can be used to obtain authorization tokens. See {{Section 8 of ?RFC7521}} for additional OAuth 2.0 security considerations.
 
-Since the possession of a bearer token, Authorization token, or cookie MAY authorize the holder to perform NIPC Operations on devices, tokens and cookies MUST contain sufficient entropy to prevent random guessing attack; for example, see {{Section 5.2 of !RFC6750}} and {{Section 5.1.4.2.2 of !RFC6819}}.
+Since the possession of a bearer token, Authorization token, or cookie MAY authorize the holder to perform NIPC Operations on devices, tokens and cookies MUST contain sufficient entropy to prevent random guessing attack; for example, see {{Section 5.2 of ?RFC6750}} and {{Section 5.1.4.2.2 of ?RFC6819}}.
 
 As with all NIPC communications, bearer tokens and HTTP cookies MUST be exchanged using transport-layer security mechanism such as TLS.
 
-Bearer tokens MUST have a limited lifetime that can be determined directly or indirectly (e.g., by checking with a validation service) by the application.  By expiring tokens, applications are forced to obtain a new token (which usually involves re-authentication) for continued authorized access.  For example, in OAuth 2.0, an application MAY use OAuth token refresh to obtain a new bearer token after authenticating to an authorization server.  See {{Section 6 of !RFC6749}}. As with bearer tokens, an HTTP cookie SHOULD last no longer than the lifetime of a browser session.  An expiry time should be set that limits session cookie lifetime as per {{Section 5.2.1 of !RFC6265}}.
+Bearer tokens MUST have a limited lifetime that can be determined directly or indirectly (e.g., by checking with a validation service) by the application.  By expiring tokens, applications are forced to obtain a new token (which usually involves re-authentication) for continued authorized access.  For example, in OAuth 2.0, an application MAY use OAuth token refresh to obtain a new bearer token after authenticating to an authorization server.  See {{Section 6 of ?RFC6749}}. As with bearer tokens, an HTTP cookie SHOULD last no longer than the lifetime of a browser session.  An expiry time should be set that limits session cookie lifetime, for example using the Expires attribute described in {{Section 5.2.1 of ?RFC6265}}.
 
-Implementations supporting OAuth bearer tokens need to factor in security considerations of this authorization method {{!RFC7521}}.
-Implementers also need to consider authentication choices coupled with OAuth bearer tokens.  For example, when using OAuth bearer tokens with client authentication via client credentials {{Section 4.4 of !RFC6749}}, implementers need to consider the security considerations of client authentication via client credentials as described in {{Section 3.2 of !RFC6819}}.
+Implementers also need to consider authentication choices coupled with OAuth bearer tokens.  For example, when using OAuth bearer tokens with client authentication via client credentials {{Section 4.4 of ?RFC6749}}, implementers need to consider the security considerations of client authentication via client credentials as described in {{Section 3.2 of ?RFC6819}}.
 
 ## Other Security Considerations
 
@@ -2686,7 +2699,7 @@ Each Problem Type URI is intended for use as the "type" member in Problem Detail
 
 # OpenAPI definition
 
-The following non-normative model is provided for convenience of the implementer.
+The following non-normative OpenAPI model {{OpenAPI}} is provided for convenience of the implementer. Long lines in code listings and examples are folded as described in {{?RFC8792}}.
 
 ~~~~~~
 <CODE BEGINS> file "openapi.yml"
