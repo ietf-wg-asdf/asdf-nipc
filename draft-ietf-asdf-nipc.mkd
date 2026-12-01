@@ -907,7 +907,7 @@ Parameters:
 
 Query Parameters:
 
- - propertyName: The property to read. This can be a single property or multiple properties. If multiple properties are provided, the request body MUST contain an application/nipc+json payload with an array of properties to read.
+ - propertyName: The SDF global name of a property to read (required). Include one `propertyName` query parameter per property to read.
 
 Response:
 
