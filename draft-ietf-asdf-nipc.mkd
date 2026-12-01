@@ -974,7 +974,9 @@ data-app/0927ce7c-b258-4bfa-a345-bcc9f74385b4/thermometer/sdfThing/thermometer/s
 ~~~~~
 {: post="fold"}
 
-A data application may subscribe to this topic using the topic or it may use MQTT wildcards to subscribe to `data-app/+/temperature/#` to receive all events for the `temperature` namespace.
+A data application can subscribe to a specific topic or use a filter such as
+`data-app/0927ce7c-b258-4bfa-a345-bcc9f74385b4/thermometer/#` for authorized
+events in its `thermometer` namespace. See {{mqtt-topic-authorization}}.
 
 If a customTopic was supplied in the data-app registration (mqttBroker case), that topic MUST be used instead of the constructed default.
 
@@ -1817,7 +1819,7 @@ definition of failed response.
 
 Method: `DELETE /devices/{id}/connections`
 
-Description: Disconnect from a device
+Description: Disconnect from a device. See {{explicit-connection-authorization}}.
 
 Parameters:
 
@@ -2501,6 +2503,48 @@ Implementers also need to consider authentication choices coupled with OAuth bea
  - Error handling: It is recommended to handle errors gracefully without exposing sensitive information.
  - Least privilege: It is recommended to follow the principle of least privilege when granting access to resources.
  - Storage and handling of sensitive data: Secret credentials MUST NOT be stored in plaintext. Credentials the gateway presents to another service, such as MQTT broker passwords and webhook or WebSocket authentication headers, MUST be kept in protected storage that allows authorized retrieval, such as an encrypted credential store.
+
+## Explicit Connection Authorization {#explicit-connection-authorization}
+
+Disconnecting an explicit connection can interrupt operations by other
+applications that reuse it. The gateway MUST limit application-requested
+disconnects to the application that established the connection.
+The gateway SHOULD allow operations by other applications using the
+connection to finish before processing a disconnect request.
+
+## MQTT Topic Authorization {#mqtt-topic-authorization}
+
+When acting as an MQTT broker for a data application, the gateway MUST
+associate the authenticated MQTT client with its authorized data application
+identity. It MUST restrict subscriptions and message delivery to topics that
+the data application is authorized to receive, including when a subscription
+uses a wildcard filter.
+
+## Trigger Authorization and Loops
+
+The gateway MUST verify the creating application's permission to install a
+trigger for the source event and invoke the target action at installation
+and again before invoking the action. For group targets, the gateway MUST
+check authorization for each target device using current group membership
+and permissions.
+
+An action can cause another event and form a trigger loop. Gateways SHOULD
+rate-limit trigger executions and suspend triggers that repeatedly exceed
+those limits.
+
+## File Writes and Firmware Updates
+
+The gateway MUST authorize file writes and firmware updates for the target
+device and affordance, including when invoked through a bulk operation.
+When retrieving a file, the gateway MUST restrict the request and any
+redirects to file sources approved by the deployment. The gateway SHOULD
+use an authenticated, integrity-protected transport for file retrieval.
+
+Before installing firmware, the device or a trusted update component MUST
+verify the authenticity and integrity of the image and its suitability for
+the target device. A checksum supplied by the requesting application can
+detect corruption. Authenticity requires verification against a trusted
+source, such as a firmware signing key.
 
 # IANA Considerations
 
