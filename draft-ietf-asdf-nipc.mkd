@@ -2480,7 +2480,7 @@ Implementers also need to consider authentication choices coupled with OAuth bea
  - Input validation: It is recommended to validate all inputs to prevent injection attacks.
  - Error handling: It is recommended to handle errors gracefully without exposing sensitive information.
  - Least privilege: It is recommended to follow the principle of least privilege when granting access to resources.
- - Storage and handling of sensitive data: Credentials MUST NOT be stored in clear-text, but MUST be stored using an encrypted protection mechanism (e.g., hashing).
+ - Storage and handling of sensitive data: Secret credentials MUST NOT be stored in plaintext. Credentials the gateway presents to another service, such as MQTT broker passwords and webhook or WebSocket authentication headers, MUST be kept in protected storage that allows authorized retrieval, such as an encrypted credential store.
 
 # IANA Considerations
 
