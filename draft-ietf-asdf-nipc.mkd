@@ -310,7 +310,7 @@ Request bodies are optional and MAY carry action input in a media type appropria
 
 Event operations enable and disable device event reporting.
 
-An example of using an event API receiving an event that a button has been pressed.
+An example of using an event API is receiving an event that a button has been pressed.
 
 Enabling an event returns 201 Created with a Location header referencing the event instance.
 Disabling an event uses the instance identifier and returns 204 No Content on success (for a single device) or 200 Success with a per‑device status list (for a group).
