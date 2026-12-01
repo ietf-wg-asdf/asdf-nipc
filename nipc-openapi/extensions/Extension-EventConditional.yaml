@@ -49,7 +49,7 @@ paths:
         description: |-
           The SDF event name that needs to be enabled.
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "#/sdfObject/thermostat/sdfEvent/temperature"
@@ -134,7 +134,7 @@ paths:
         description: |-
           The name of the SDF event that is enabled.
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "#/sdfObject/thermostat/sdfEvent/temperature"
@@ -189,7 +189,7 @@ paths:
         description: |-
           The name of the SDF event that is enabled.
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "#/sdfObject/thermostat/sdfEvent/temperature"

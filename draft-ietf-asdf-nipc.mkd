@@ -809,7 +809,7 @@ Additionally, NIPC defines one more API collection that allows applications to i
 
 To invoke NIPC operations APIs on a device, one or more SDF models MUST be registered for that device. The SDF model MAY have a top‑level sdfThing (with multiple sdfObjects) or a top‑level sdfObject. Operations depend on affordances (sdfProperty, sdfEvent, sdfAction) defined in the registered SDF model and on a device ID (see {{-scim-devices}}). Affordances are referenced by their SDF global name (absolute URI with fragment) as described in {{Section 4 of -sdf}}.
 
-The NIPC Gateway must match the SDF global name against the registered SDF model to resolve the protocol mapping (protocolmap) the gateway will execute. When carried in a URI, the SDF global name MUST be percent‑encoded per {{Section 2.1 of !RFC3986}}.
+The NIPC Gateway must match the SDF global name against the registered SDF model to resolve the protocol mapping (protocolmap) the gateway will execute. When an SDF global name is used as a URI query parameter value, all characters except the unreserved characters MUST be percent-encoded per {{Section 2 of !RFC3986}}.
 
 ## NIPC Property APIs
 
@@ -1317,12 +1317,12 @@ Triggers APIs do not actually execute an operation on a device or group of devic
 
 Triggers can be installed for devices or groups of devices, represented by their id as a path parameter.
 
-The trigger must always be triggered by an event. the global name of the event must be passed as a path parameter.
+The trigger must always be triggered by an event. The global name of the event must be passed as a query parameter.
 
 The triggered operation must always be an action. Since an action can be executed against both a device and a group, the trigger API also supports actions on both devices and groups of devices. The action is defined by its full NIPC URI to be executed, for example:
 
 ~~~
-/devices/3171ec43-42a5-4415-ab4b-afd0dfbe9615/actions?actionName=https://example.com/AlarmSystem#/sdfObject/bell/sdfAction/ring
+/devices/3171ec43-42a5-4415-ab4b-afd0dfbe9615/actions?actionName=https%3A%2F%2Fexample.com%2FAlarmSystem%23%2FsdfObject%2Fbell%2FsdfAction%2Fring
 ~~~
 {: post="fold"}
 

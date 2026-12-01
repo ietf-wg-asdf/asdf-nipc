@@ -78,7 +78,7 @@ paths:
         description: |-
           The SDF property name that needs to be written to.
         required: false
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/thermostat/sdfProperty/temperature"
@@ -142,7 +142,7 @@ paths:
         in: query
         description: Properties to be read
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: array
           items:
@@ -198,7 +198,7 @@ paths:
         in: query
         description: event that needs to be enabled
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -326,7 +326,7 @@ paths:
         in: query
         description: event that needs to be enabled
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -454,7 +454,7 @@ paths:
         in: query
         description: action that needs to be performed
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfAction/start"
@@ -554,7 +554,7 @@ paths:
         in: query
         description: action that needs to be performed
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfAction/start"
@@ -652,7 +652,7 @@ paths:
         description: |-
           The SDF global name of the event that will trigger this action
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -781,7 +781,7 @@ paths:
         description: |-
           The SDF global name of the event that will trigger this action
         required: true
-        allowReserved: true
+        allowReserved: false
         schema:
           type: string
           example: "https://example.com/heartrate#/sdfObject/healthsensor/sdfEvent/fallDetected"
@@ -1132,7 +1132,7 @@ paths:
             sdfName can be a reference to an sdfThing or sdfObject.
             If omitted, all registered model references are returned.
           required: false
-          allowReserved: true
+          allowReserved: false
           schema:
             type: string
             example: "https://example.com/heartrate#/sdfObject/healthsensor"
@@ -1170,7 +1170,7 @@ paths:
           description: |-
             sdfName can be a reference to an sdfThing or sdfObject
           required: true
-          allowReserved: true
+          allowReserved: false
           schema:
             type: string
             example: "https://example.com/heartrate#/sdfObject/healthsensor"
