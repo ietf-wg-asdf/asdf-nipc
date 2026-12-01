@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
-  title: NIPC API properties extension
+  title: NIPC API transmit extension
   description: |-
-    NIPC API properties extension
+    The NIPC API transmit extension transmits a payload to a device.
   contact:
     email: bbrinckm@cisco.com
   version: 0.22.0
