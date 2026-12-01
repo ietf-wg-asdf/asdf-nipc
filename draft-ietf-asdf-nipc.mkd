@@ -692,17 +692,19 @@ Request Body:
     - URI: the URI of the MQTT broker.
     - username: the username to authenticate with the MQTT broker.
     - password: the password to authenticate with the MQTT broker.
-    - brokerCACert: the base64-encoded CA certificate of the MQTT broker (optional).
+    - brokerCACert: the CA certificate of the MQTT broker (optional).
     - customTopic: By default, the topic will be composed of `data-app/<dataAppId>/<namespace>/<json_pointer_to_sdf_event>`, as described in {{nipc-event-apis}}. In this attribute, a custom topic can be configured (optional).
  - webhook: The data app supports a webhook. This object contains a webhook URL along with any credentials that are required to authenticate the webhook.
     - URI: the webhook URI. The URI MUST include the scheme used by the webhook server (e.g., "https://"). It is up to the implementation to support different schemes. If a scheme is not supported, the NIPC gateway MUST return an error response with type "https://www.iana.org/assignments/nipc-problem-types#unsupported-uri-scheme".
     - headers: An object that contains the headers to be sent with the webhook request. The headers can contain any authentication information required by the webhook server. Each header is represented as a key-value pair in the object.
-    - serverCACert: the CA certificate of the webhook server, encoded as per {{!RFC7468}} and newlines encoded as '\n' (optional)
+    - serverCACert: the CA certificate of the webhook server (optional).
  - websocket: The data app supports a websocket. This object contains a websocket URL along with any credentials that are required to authenticate the websocket.
    The websocket URL is the endpoint where the streaming data will be sent.
     - URI: the websocket URI. The URI MUST include the scheme used by the websocket server (e.g., "wss://"). It is up to the implementation to support different schemes. If a scheme is not supported, the NIPC gateway MUST return an error response with type "https://www.iana.org/assignments/nipc-problem-types#unsupported-uri-scheme".
     - headers: An object that contains the headers to be sent with the websocket request. The headers can contain any authentication information required by the websocket server. Each header is represented as a key-value pair in the object.
-    - serverCACert: the CA certificate of the websocket server, encoded as per {{!RFC7468}} and newlines encoded as '\n' (optional)
+    - serverCACert: the CA certificate of the websocket server (optional).
+
+The `brokerCACert` and `serverCACert` fields contain the certificate in the textual (PEM) format defined in {{Section 5 of !RFC7468}}. Line breaks in the certificate string are escaped in JSON as specified in {{!RFC8259}}.
 
 ~~~~ cddl
 {::include-fold cddl/api/data_app.cddl}
