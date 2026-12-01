@@ -503,6 +503,13 @@ All NIPC failure responses must include the following attributes:
 - status: the 4xx or 5xx HTTP status code
 - title: a brief, human‑readable summary
 - detail: a human‑readable explanation specific to this occurrence
+
+These members make each failure self-contained, including in an array of
+operation results, where `status` is the code for the failed operation.
+NIPC-specific errors use the type URIs defined in {{iana-problem-details}}.
+When the HTTP status code fully describes the error, `type` is `about:blank`
+({{Section 4.2.1 of RFC9457}}).
+
 Additional attributes MAY be included as permitted by {{!RFC9457}}.
 
 ~~~~ cddl
