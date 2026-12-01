@@ -1,21 +1,16 @@
-# yaml-language-server: $schema=https://json-schema.org/draft/2020-12/schema
 openapi: 3.0.3
 info:
-  title: Non IP Device Control (NIPC) API event conditional extension
+  title: NIPC API event conditional extension
   description: |-
-    Non IP Device Control (NIPC) API event conditional extension
-  termsOfService: http://swagger.io/terms/
+    NIPC API event conditional extension
   contact:
     email: bbrinckm@cisco.com
-  license:
-    name: TBD
-    url: TBD
   version: 0.22.0
 externalDocs:
   description: NIPC IETF draft
   url: https://datatracker.ietf.org/doc/draft-ietf-asdf-nipc/
 servers:
-  - url: "{gw_host}/nipc/draft-22"
+  - url: "https://{gw_host}/nipc/draft-22"
     variables:
       gw_host:
         default: localhost
@@ -150,7 +145,6 @@ paths:
       responses:
         '200':
           description: Success
-          headers:
           content:
             application/json:
               schema:
@@ -204,7 +198,6 @@ paths:
       responses:
         '200':
           description: OK
-          headers:
           content:
             application/json:
               schema:

@@ -1,4 +1,5 @@
 YAML_SOURCES= nipc-openapi/NIPC.yaml \
+	nipc-openapi/extensions/Extension-Async.yaml \
 	nipc-openapi/extensions/Extension-Blob.yaml \
 	nipc-openapi/extensions/Extension-Bulk.yaml \
 	nipc-openapi/extensions/Extension-File.yaml \

@@ -2752,12 +2752,19 @@ Each Problem Type URI is intended for use as the "type" member in Problem Detail
 
 The following non-normative OpenAPI model {{OpenAPI}} is provided for convenience of the implementer. Long lines in code listings and examples are folded as described in {{?RFC8792}}.
 
-~~~~~~
-<CODE BEGINS> file "openapi.yml"
+~~~ yaml
 {::include-fold nipc-openapi/NIPC.yaml}
-<CODE ENDS>
-~~~~~~
+~~~
 {: #openAPI sourcecode-markers="true" sourcecode-name="NIPC.yaml"}
+
+## RFC Editor Note
+{:removeinrfc="true"}
+
+In `NIPC.yaml` and the six extension OpenAPI models in {{NIPCextensions}},
+please replace `/nipc/draft-22` with `/nipc/v1` in `servers[0].url` and set
+`info.version` to `1.0.0`. Change `externalDocs.description` to
+`NIPC API specification` and replace `externalDocs.url` with
+`https://www.rfc-editor.org/rfc/rfcXXXX.html`, where `XXXX` is the assigned RFC number.
 
 # Protocol Mapping
 
@@ -2768,21 +2775,21 @@ The OpenAPI model for SDF protocol mapping is provided in {{Appendix B of I-D.ie
 ~~~ yaml
 {::include-fold nipc-openapi/protocolinfo/ProtocolInfo.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="ProtocolInfo.yaml"}
+{: sourcecode-markers="true" sourcecode-name="protocolinfo/ProtocolInfo.yaml"}
 
 ## Protocol Information for BLE
 
 ~~~ yaml
 {::include-fold nipc-openapi/protocolinfo/ProtocolInfo-BLE.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="ProtocolInfo-BLE.yaml"}
+{: sourcecode-markers="true" sourcecode-name="protocolinfo/ProtocolInfo-BLE.yaml"}
 
 ## Protocol Information for Zigbee
 
 ~~~ yaml
 {::include-fold nipc-openapi/protocolinfo/ProtocolInfo-Zigbee.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="ProtocolInfo-Zigbee.yaml"}
+{: sourcecode-markers="true" sourcecode-name="protocolinfo/ProtocolInfo-Zigbee.yaml"}
 
 # NIPC API extensions {#NIPCextensions}
 
@@ -2793,42 +2800,49 @@ The following OpenAPI models define a few example extensions to the NIPC API.
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-Blob.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="Extension-Blob.yaml"}
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-Blob.yaml"}
 
 ## NIPC API bulk operations extension
 
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-Bulk.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="Extension-Bulk.yaml"}
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-Bulk.yaml"}
 
 ## NIPC API write file extension
 
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-File.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="Extension-File.yaml"}
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-File.yaml"}
 
 ## NIPC API conditional read extension
 
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-ReadConditional.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="Extension-ReadConditional.yaml"}
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-ReadConditional.yaml"}
 
 ## NIPC API conditional event extension
 
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-EventConditional.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="Extension-EventConditional.yaml"}
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-EventConditional.yaml"}
 
 ## NIPC API transmit extension
 
 ~~~ yaml
 {::include-fold nipc-openapi/extensions/Extension-Transmit.yaml}
 ~~~
-{: sourcecode-markers="true" sourcecode-name="Extension-Transmit.yaml"}
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-Transmit.yaml"}
+
+## Shared schemas for asynchronous extensions
+
+~~~ yaml
+{::include-fold nipc-openapi/extensions/Extension-Async.yaml}
+~~~
+{: sourcecode-markers="true" sourcecode-name="extensions/Extension-Async.yaml"}
 
 # NIPC API CDDL Definition
 
