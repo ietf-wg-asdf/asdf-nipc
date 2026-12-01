@@ -1225,7 +1225,12 @@ Query Parameters:
   - instanceId: the instance ID of the action (obtained from the Location header)
 
 Response:
-MUST return 200 OK with an action status, which may be "IN_PROGRESS" or "COMPLETED".
+
+`COMPLETED` means that action execution has ended, regardless of the outcome.
+If the action failed, the status GET MUST return the actual error as a Problem
+Details response ({{responses}}). For an action in progress or one that
+succeeded, the status GET MUST return 200 OK with `IN_PROGRESS` or
+`COMPLETED`, respectively.
 
 ~~~~ cddl
 {::include-fold cddl/api/action_response.cddl}
