@@ -491,8 +491,7 @@ A NIPC gateway must respond to a NIPC operation request synchronously, and provi
 
 Exceptions to this are the following:
 
-1. Extensions: Extension APIs (see {{apiextensions}}) execute compound operations and thus require the gateway to execute multiple
-NIPC operations. On acceptance, the gateway returns 202 Accepted. Clients poll the extension URI (GET) for execution status. If a callback URI was supplied in the request, the gateway MAY send the final result upon completion.
+1. Extensions: Some extensions define long-running operations. If the gateway accepts such an operation for asynchronous execution, it SHOULD return 202 Accepted as described in {{apiextensions}}. If a callback URI was supplied in the request, the gateway MAY send the final result upon completion.
 2. Actions: Action requests return 202 Accepted with a Location header pointing to the action instance used for status tracking, and a Retry-After header indicating the number of seconds the client should wait before polling for status.
 
 A failure response must contain an HTTP status code of 4xx or 5xx, and use {{!RFC9457}} Problem Details with `application/problem+json` media type.
