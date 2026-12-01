@@ -277,8 +277,10 @@ paths:
       - name: instanceId
         in: query
         description: |-
-          Instance ID of the events that need to be filtered
+          Event instance IDs to filter by, serialized as a comma-separated list.
         required: false
+        style: form
+        explode: false
         schema:
           type: array
           items:
@@ -685,10 +687,10 @@ paths:
     get:
       tags:
         - NIPC trigger APIs
-      summary: Get information about a trigger or all triggers
+      summary: Get installed triggers for a device
       description: |-
-        Get information about a trigger for a device or all triggers 
-        if none specified
+        Get installed triggers for a device, optionally filtered by
+        trigger instance ID.
       operationId: GetDeviceTrigger
       parameters:
       - name: id
@@ -702,12 +704,16 @@ paths:
       - name: instanceId
         in: query
         description: |-
-          instance id of the trigger that needs to be checked
+          Trigger instance IDs to filter by, serialized as a comma-separated list.
         required: false
+        style: form
+        explode: false
         schema:
-          type: string
-          format: uuid
-          example: 02ee282c-8915-4b2e-bbd2-88966773134a
+          type: array
+          items:
+            type: string
+            format: uuid
+            example: 02ee282c-8915-4b2e-bbd2-88966773134a
       responses:
         '200':
           description: Success, action is active
@@ -813,10 +819,10 @@ paths:
     get:
       tags:
         - NIPC trigger APIs
-      summary: Get information about a trigger or all triggers
+      summary: Get installed triggers for a group of devices
       description: |-
-        Get information about a trigger or all triggers 
-        if none specified
+        Get installed triggers for a group of devices, optionally filtered
+        by trigger instance ID.
       operationId: GetGroupTrigger
       parameters:
       - name: id
@@ -830,12 +836,16 @@ paths:
       - name: instanceId
         in: query
         description: |-
-          instance id of the trigger that needs to be checked
+          Trigger instance IDs to filter by, serialized as a comma-separated list.
         required: false
+        style: form
+        explode: false
         schema:
-          type: string
-          format: uuid
-          example: 02ee282c-8915-4b2e-bbd2-88966773134a
+          type: array
+          items:
+            type: string
+            format: uuid
+            example: 02ee282c-8915-4b2e-bbd2-88966773134a
       responses:
         '200':
           description: Success, action is active
