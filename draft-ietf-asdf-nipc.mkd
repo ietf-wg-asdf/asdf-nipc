@@ -1904,7 +1904,13 @@ The extension APIs allow for extensibility of the APIs.
 Extension APIs may leverage the basic NIPC defined APIs and combine them in compound statements in order to streamline application operation against devices, make operations more expedient and convenient in one API call. An example of this is the bulk API extension.
 They may also introduce new functionality that is specific to a use case or protocol, such as the BLE transmit API.
 
-Extensions MUST be defined under the /extensions path element. The extension name is defined as a path parameter after the /extensions path element. Extensions MAY define their own request and response payloads, as well as their own query parameters.
+Extensions MUST be defined under the `/extensions` path element. The `{id}`
+path parameter immediately follows `/extensions` and identifies the target
+device. One or more fixed path segments after `{id}` identify the extension.
+For example, the bulk extension uses `/extensions/{id}/bulk`.
+
+Extensions MAY define their own request and response payloads, as well as
+their own query parameters.
 Extensions MUST be IANA registered as defined in {{iana-api-ext}}.
 
 Extensions MAY implement long-running operations (e.g., firmware updates, bulk actions). For such operations, the server SHOULD respond with 202 Accepted and a Location header referencing a status URI. Clients MAY poll the status URI (GET) to obtain progress. While the operation is in progress, the status endpoint SHOULD return 200 OK with status information; upon completion, the server MAY redirect with 303 See Other to the final result resource, or return 200 OK with the completed result from the status endpoint. This pattern minimizes client state, supports retry, and provides a uniform mechanism for tracking asynchronous execution.
