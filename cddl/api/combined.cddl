@@ -128,6 +128,27 @@ GroupFailureResponse = {
 }
 
 ; ============================================
+; From: cddl/api/group_action_status_response_array.cddl
+; ============================================
+; Group Action status response array and item shape
+
+GroupActionStatusResponseArray = [* GroupActionStatusResponse]
+
+GroupActionStatusResponse = (GroupActionSuccessResponse // GroupActionFailureResponse)
+
+GroupActionSuccessResponse = {
+  status: ActionStatus,
+  deviceId: text     ; UUID (as text)
+}
+
+ActionStatus = "IN_PROGRESS" / "COMPLETED"
+
+GroupActionFailureResponse = {
+  FailureResponse,
+  ? deviceId: text
+}
+
+; ============================================
 ; From: cddl/api/group_trigger_status_array.cddl
 ; ============================================
 ; Group Trigger status response array and item shape

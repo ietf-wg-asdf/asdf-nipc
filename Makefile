@@ -21,6 +21,7 @@ CDDL_API_SOURCES= \
 	cddl/api/event_status_array.cddl \
 	cddl/api/failure_response.cddl \
 	cddl/api/group_event_status_response_array.cddl \
+	cddl/api/group_action_status_response_array.cddl \
 	cddl/api/group_trigger_status_array.cddl \
 	cddl/api/trigger_status_array.cddl \
 	cddl/api/property_value_array.cddl \
@@ -60,7 +61,7 @@ $(CDDL_COMBINED): $(CDDL_API_SOURCES)
 	done
 
 %.html %.txt %.xml:	%.mkd $(YAML_SOURCES) $(CDDL_SOURCES) $(CDDL_COMBINED)
-	kdrfc -3 -h $<
+	kdrfc -3 -h -c $<
 
 clean:
 	rm -f $(CDDL_COMBINED)

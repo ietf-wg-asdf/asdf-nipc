@@ -1,6 +1,7 @@
 venv/
 draft-ietf-asdf-nipc.txt
 draft-ietf-asdf-nipc.xml
+draft-ietf-asdf-nipc.v2v3.xml
 draft-ietf-asdf-nipc.html
 .refcache
 **/.DS_Store
