@@ -2684,14 +2684,14 @@ The designated expert should verify that the CDDL uses the registered type name 
 
 IANA is requested to register the following initial entries:
 
-| Type Name            | Description                                      | CDDL Definition     | Reference     |
-|----------------------|--------------------------------------------------|---------------------|---------------|
-| bleSubscription      | BLE GATT notification/indication                 | BleSubscription     | This document |
-| bleAdvertisement     | BLE advertisement data                           | BleAdvertisement    | This document |
-| bleConnectionStatus  | BLE device connection status changes             | BleConnectionStatus | This document |
-| zigbeeSubscription   | Zigbee attribute report or write event           | ZigbeeSubscription  | This document |
-| zigbeeClusterCommand | Zigbee cluster command                           | ZigbeeClusterCommand | This document |
-| zigbeeConnectionStatus | Zigbee device join/leave connection status     | ZigbeeConnectionStatus | This document |
+| Type Name<br />CDDL Definition | Description | Reference |
+|--------------------------------|-------------|-----------|
+| bleSubscription<br />BleSubscription | BLE GATT notification/indication | This document |
+| bleAdvertisement<br />BleAdvertisement | BLE advertisement data | This document |
+| bleConnectionStatus<br />BleConnectionStatus | BLE device connection status changes | This document |
+| zigbeeSubscription<br />ZigbeeSubscription | Zigbee attribute report or write event | This document |
+| zigbeeClusterCommand<br />ZigbeeClusterCommand | Zigbee cluster command | This document |
+| zigbeeConnectionStatus<br />ZigbeeConnectionStatus | Zigbee device join/leave connection status | This document |
 
 The CDDL definitions for these subscription types are provided in {{cddl-data-subscription}}.
 
