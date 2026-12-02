@@ -1479,12 +1479,16 @@ components:
 
     DataAppMqttClient:
       type: object
+      required:
+        - mqttClient
       properties: 
         mqttClient:
           type: boolean
 
     DataAppMqttBroker:
       type: object
+      required:
+        - mqttBroker
       properties: 
         mqttBroker:
           type: object
@@ -1501,6 +1505,7 @@ components:
               example: user1
             password: 
               type: string
+              writeOnly: true
               example: password1
             brokerCACert:
               description: PEM encoded CA certificate
@@ -1512,6 +1517,8 @@ components:
       
     DataAppWebhook:
       type: object
+      required:
+        - webhook
       properties: 
         webhook:
           type: object
@@ -1521,6 +1528,7 @@ components:
               example: webhook.com:443
             headers:
               type: object
+              writeOnly: true
               additionalProperties:
                 type: string
               example:
@@ -1530,6 +1538,8 @@ components:
           
     DataAppWebsocket:
       type: object
+      required:
+        - websocket
       properties: 
         websocket:
           type: object
@@ -1539,6 +1549,7 @@ components:
               example: websocket.com:443
             headers:
               type: object
+              writeOnly: true
               additionalProperties:
                 type: string
               example:

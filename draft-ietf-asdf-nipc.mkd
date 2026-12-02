@@ -765,7 +765,9 @@ Example of a request body for a data application that is an MQTT broker:
 
 Response:
 
- - If successful, the response will be identical to the request body.
+A successful response returns the registered configuration.
+The response MUST omit `mqttBroker.password`, `webhook.headers`, and
+`websocket.headers`.
 
 ### Update a data application
 
@@ -783,7 +785,9 @@ Request Body:
 
 Response:
 
- - If successful, the response will be identical to the request body.
+A successful response returns the updated registration.
+The response MUST omit `mqttBroker.password`, `webhook.headers`, and
+`websocket.headers`.
 
 ### Get a data application
 
@@ -797,7 +801,9 @@ Query Parameters:
 
 Response:
 
-  The response will be identical to the request body for the register data application API, per {{register-data-app}}.
+A successful response returns the registration.
+The response MUST omit `mqttBroker.password`, `webhook.headers`, and
+`websocket.headers`.
 
 ### Delete a data application
 
@@ -2506,6 +2512,11 @@ Implementers also need to consider authentication choices coupled with OAuth bea
  - Limiting error responses to the details a client needs helps protect sensitive information.
  - Granting only the privileges an application needs limits the impact of misuse.
  - Storage and handling of sensitive data: Secret credentials MUST NOT be stored in plaintext. Credentials the gateway presents to another service, such as MQTT broker passwords and webhook or WebSocket authentication headers, MUST be kept in protected storage that allows authorized retrieval, such as an encrypted credential store.
+
+Echoing outbound credentials could give a client that reads a data-app
+registration access to the destination service. The gateway MUST also omit
+the values of `mqttBroker.password`, `webhook.headers`, and `websocket.headers`
+from registration error responses.
 
 ## Explicit Connection Authorization {#explicit-connection-authorization}
 
