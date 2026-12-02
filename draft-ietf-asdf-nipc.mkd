@@ -2620,6 +2620,9 @@ IANA is requested to create a new registry called "NIPC API extensions" in
 the "Non-Internet-connected Physical Components (NIPC)" registry group.
 
 The registration policy for this registry is Specification Required {{!RFC8126}}.
+A permanent, publicly available vendor specification can satisfy the
+documentation requirement for registering a vendor-specific extension.
+Registration requires designated expert approval ({{Section 4.6 of RFC8126}}).
 
 Each registry entry contains the following fields:
 
