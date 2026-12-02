@@ -91,7 +91,7 @@ This document describes an API that allows applications to perform operations ag
 
 ## Motivation
 
-Low-power sensors, actuators, and other connected devices deployed for building management, healthcare, workplace, manufacturing, logistics, and hospitality use cases are often resource and battery constrained. Many lack native IP connectivity and instead attach via heterogeneous non-IP operational networks. Common non-IP protocols include BLE {{BLE70}} and Zigbee {{ZigbeeR232}}. When IP is available, constrained application protocols such as CoAP {{?RFC7252}} may be used. These devices still need to exchange data with IP-based applications. Accordingly, applications on the IP network obtain telemetry from and issue operations to such devices through an application-layer gateway. This gateway bridges the application network and one or more separate operational networks where devices are connected, allowing applications on the IP network to perform operations on devices connected to these other operational networks.
+Low-power sensors, actuators, and other connected devices deployed for building management, healthcare, workplace, manufacturing, logistics, and hospitality use cases are often resource and battery constrained. Many lack native IP connectivity and instead attach via heterogeneous non-IP device networks. Common non-IP protocols include BLE {{BLE70}} and Zigbee {{ZigbeeR232}}. When IP is available, constrained application protocols such as CoAP {{?RFC7252}} may be used. These devices still need to exchange data with IP-based applications. Accordingly, applications on the IP network obtain telemetry from and issue operations to such devices through an application-layer gateway. This gateway bridges the application network and one or more separate device networks where devices are connected, allowing applications on the IP network to perform operations on devices connected to these other device networks.
 
 ~~~~~ aasvg
 
@@ -101,16 +101,16 @@ Low-power sensors, actuators, and other connected devices deployed for building 
     +-------------+   network    +---------+    network   +--------+
 
 ~~~~~
-{: #gw title="Gateway for non-Internet-Connected Devices"}
+{: #gw title="Application-layer gateway between the application and device networks"}
 
 There have been efforts to define Gateway functions for devices that support
 a particular protocol, such as a BLE GATT REST API for BLE Gateways
 ({{Gatt-REST-API}}), however they have been limited to a single protocol or
 a particular use case. In absence of an open standard describing how
-applications on an IP network communicate with devices on other operational networks, bespoke and
+applications on an IP network communicate with devices on other device networks, bespoke and
 vendor-specific implementations have proliferated.
 Each deployment then requires: (1) defining or adapting yet another API, and (2) deploying additional gateway functions, increasing operational and integration cost.
-This specification defines a single, extensible application layer interface for cross-network and cross-protocol device interaction through a network gateway. The intent is to support multiple network and network protocols (and versions) concurrently, allow incremental addition of new protocols via mapping, and reduce redundant infrastructure by enabling multiple applications to share one standardized gateway function. Furthermore, by leveraging interaction models, the application and gateway are able to maintain a protocol-neutral interface, while the gateway handles the protocol-specific interactions with devices.
+This specification defines a single, extensible application layer interface for cross-network and cross-protocol device interaction through an application-layer gateway. The intent is to support multiple network and network protocols (and versions) concurrently, allow incremental addition of new protocols via mapping, and reduce redundant infrastructure by enabling multiple applications to share one standardized gateway function. Furthermore, by leveraging interaction models, the application and gateway are able to maintain a protocol-neutral interface, while the gateway handles the protocol-specific interactions with devices.
 
 A standardized Application Layer Gateway interface has the following benefits:
 
@@ -156,7 +156,7 @@ The gateway's role is to provide gateway functions between application and devic
 +-----------+            |  +------------+   +-------+   +--------+ |
 |  Control  +----REST------>|    NIPC    +-->|  AP   +-->| Device | |
 |     &     |            |  |   Gateway  |   +-------+   +--------+ |
-| Telemetry |<--pub/sub-----+            |                          |
+| Telemetry |<--pub/sub-----+    (ALG)   |                          |
 |    Apps   |            |  +------------+                          |
 +-----------+            |                                          |
                          |            Network Deployment            |
