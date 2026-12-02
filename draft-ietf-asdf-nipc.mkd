@@ -517,8 +517,6 @@ All NIPC failure responses MUST include the following attributes:
 - title: a brief, human-readable summary
 - detail: a human-readable explanation specific to this occurrence
 
-These members make each failure self-contained, including in an array of
-operation results, where `status` is the code for the failed operation.
 NIPC-specific errors use the type URIs defined in {{iana-problem-details}}.
 When the HTTP status code fully describes the error, `type` is `about:blank`
 ({{Section 4.2.1 of RFC9457}}).
@@ -2705,6 +2703,11 @@ IANA is requested to register the following initial entries:
 | zigbee        | Zigbee                                   | This document |
 
 ## Problem Details for NIPC APIs {#iana-problem-details}
+
+The HTTP Problem Types registry defined in {{Section 4.2 of RFC9457}} is
+intended for problem types that are broadly reusable across HTTP APIs. A
+dedicated NIPC registry provides stable type URIs for failures specific to
+NIPC device operations, protocol mappings, and API extensions.
 
 IANA is requested to create a new registry, the "NIPC Problem Type" registry,
 with following URL: [](https://www.iana.org/assignments/nipc-problem-types).
