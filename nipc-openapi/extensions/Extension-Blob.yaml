@@ -5,12 +5,12 @@ info:
     NIPC API write binary blob extension
   contact:
     email: bbrinckm@cisco.com
-  version: 0.22.0
+  version: 0.23.0
 externalDocs:
   description: NIPC IETF draft
   url: https://datatracker.ietf.org/doc/draft-ietf-asdf-nipc/
 servers:
-  - url: "https://{gw_host}/nipc/draft-22"
+  - url: "https://{gw_host}/nipc/draft-23"
     variables:
       gw_host:
         default: localhost

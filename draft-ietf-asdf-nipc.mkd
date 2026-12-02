@@ -3,7 +3,7 @@ v: 3
 
 title: An Application Layer Interface for Non-Internet-connected Physical Components (NIPC)
 abbrev: NIPC
-docname: draft-ietf-asdf-nipc-22
+docname: draft-ietf-asdf-nipc-23
 submissionType: IETF
 category: std
 
@@ -2418,7 +2418,7 @@ Level of maturity: Open-source prototype
 
 Coverage: All NIPC APIs for BLE protocol mapping
 
-Version compatibility: All versions up to draft-22
+Version compatibility: All versions up to draft-23
 
 Licensing: Apache License, Version 2.0
 
@@ -2450,7 +2450,7 @@ Level of maturity: Beta
 
 Coverage: All NIPC APIs for BLE protocol mapping
 
-Version compatibility: draft-22
+Version compatibility: draft-23
 
 Licensing: Proprietary
 
@@ -2789,7 +2789,7 @@ The following non-normative OpenAPI model {{OpenAPI}} is provided for convenienc
 {:removeinrfc="true"}
 
 In `NIPC.yaml` and the six extension OpenAPI models in {{NIPCextensions}},
-please replace `/nipc/draft-22` with `/nipc/v1` in `servers[0].url` and set
+please replace `/nipc/draft-xx` with `/nipc/v1` in `servers[0].url` and set
 `info.version` to `1.0.0`. Change `externalDocs.description` to
 `NIPC API specification` and replace `externalDocs.url` with
 `https://www.rfc-editor.org/rfc/rfcXXXX.html`, where `XXXX` is the assigned RFC number.
