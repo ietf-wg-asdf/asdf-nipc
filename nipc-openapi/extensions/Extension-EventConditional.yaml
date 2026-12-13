@@ -47,7 +47,7 @@ paths:
         allowReserved: false
         schema:
           type: string
-          example: "#/sdfObject/thermostat/sdfEvent/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfEvent/temperature"
       requestBody:
         content:
           application/json:
@@ -132,7 +132,7 @@ paths:
         allowReserved: false
         schema:
           type: string
-          example: "#/sdfObject/thermostat/sdfEvent/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfEvent/temperature"
       - name: instanceId
         in: query
         description: |-
@@ -186,7 +186,7 @@ paths:
         allowReserved: false
         schema:
           type: string
-          example: "#/sdfObject/thermostat/sdfEvent/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfEvent/temperature"
       - name: instanceId
         in: query
         description: Instance ID of the conditional event operation

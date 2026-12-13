@@ -47,7 +47,7 @@ paths:
         allowReserved: false
         schema:
           type: string
-          example: "#/sdfObject/thermostat/sdfProperty/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
       requestBody:
         content:
           application/json:
@@ -132,7 +132,7 @@ paths:
         allowReserved: false
         schema:
           type: string
-          example: "#/sdfObject/thermostat/sdfProperty/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
       - name: instanceId
         in: query
         description: |-
@@ -186,7 +186,7 @@ paths:
         allowReserved: false
         schema:
           type: string
-          example: "#/sdfObject/thermostat/sdfProperty/temperature"
+          example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/temperature"
       - name: instanceId
         in: query
         description: Instance ID of the conditional read operation

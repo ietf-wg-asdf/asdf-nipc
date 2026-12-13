@@ -11,7 +11,7 @@ components:
                 URL to send the callback to
                 (default is the same as the request URL)
               type: string
-              example: "http://localhost:8080/callback"
+              example: "https://example.com/callback"
             headers:
               description: |-
                 Headers to include in the callback
