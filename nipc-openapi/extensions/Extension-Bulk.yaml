@@ -62,7 +62,7 @@ paths:
         "401":
           description: Unauthorized
         "405":
-          description: Invalid request
+          description: Method Not Allowed
         "500":
           description: Server-side failure
           content:
@@ -90,7 +90,7 @@ paths:
                 "401":
                   description: Unauthorized
                 "405":
-                  description: Invalid request
+                  description: Method Not Allowed
                 "500":
                   description: Server-side failure
     get:
@@ -224,7 +224,7 @@ components:
               type: string
               enum:
                 - /devices/{id}/properties?propertyName={propertyName}
-                - /devices/{id}/actions/?actionName={actionName}
+                - /devices/{id}/actions?actionName={actionName}
                 - /extensions/{id}/properties/read/conditional?propertyName={propertyName}
                 - /extensions/{id}/events/conditional?eventName={eventName}
                 - /extensions/{id}/properties/file?propertyName={propertyName}
@@ -259,7 +259,7 @@ components:
               type: string
               enum:
                 - /devices/{id}/properties?propertyName={propertyName}
-                - /devices/{id}/actions/?actionName={actionName}
+                - /devices/{id}/actions?actionName={actionName}
                 - /extensions/{id}/properties/read/conditional?propertyName={propertyName}
                 - /extensions/{id}/events/conditional?eventName={eventName}
               example: /devices/1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30/properties?propertyName=https%3A%2F%2Fexample.com%2Fthermometer%23%2FsdfThing%2Fthermometer%2FsdfProperty%2Ftemperature
