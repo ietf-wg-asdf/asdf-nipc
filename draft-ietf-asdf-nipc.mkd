@@ -535,7 +535,7 @@ Example of a failure response:
   "type": "https://www.iana.org/assignments/nipc-problem-types#invalid-id",
   "status": 400,
   "title": "Invalid Device ID",
-  "detail": "Device ID 1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30 does not exist or is not a device"
+  "detail": "Device ID xyz is not a valid UUID"
 }
 ~~~~~
 {:#failure post="fold" title="Example failure response" sourcecode-markers="true"}
@@ -1941,37 +1941,44 @@ Error types in NIPC APIs MUST use URI-based error type identifiers as defined in
 
 NIPC error types are defined in the table below:
 
-| Error Type                                 | Description                                  | Category         |
-|--------------------------------------------|----------------------------------------------|------------------|
-| invalid-id                                 | Invalid device ID or gateway doesn't recognize the ID | Generic          |
-| invalid-sdf-url                            | Invalid SDF URL or SDF affordance not found   | Generic           |
-| extension-operation-not-executed           | Operation was not executed since the previous operation failed | Generic |
-| sdf-model-already-registered               | SDF model already registered                  | Generic           |
-| sdf-model-in-use                           | SDF model in use                              | Generic           |
-| unsupported-uri-scheme                     | Unsupported URI scheme                        | Generic           |
-| property-not-readable                      | Property not readable                         | Property APIs     |
-| property-not-writable                      | Property not writable                         | Property APIs     |
-| property-read-failed                       | Property read failed                          | Property APIs     |
-| property-write-failed                      | Property write failed                         | Property APIs     |
-| event-already-enabled                      | Event already enabled                         | Event APIs        |
-| event-not-enabled                          | Event not enabled                             | Event APIs        |
-| event-not-registered                       | Event not registered for any data application | Event APIs        |
-| trigger-already-enabled                    | Trigger already enabled for this event        | Trigger APIs      |
-| protocolmap-ble-already-connected          | Device already connected                      | Protocol specific |
-| protocolmap-ble-no-connection              | No connection found for device                | Protocol specific |
-| protocolmap-ble-connection-timeout         | BLE connection timeout                        | Protocol specific |
-| protocolmap-ble-bonding-failed             | BLE bonding failed                            | Protocol specific |
-| protocolmap-ble-connection-failed          | BLE connection failed                         | Protocol specific |
-| protocolmap-ble-service-discovery-failed   | BLE service discovery failed                  | Protocol specific |
-| protocolmap-ble-invalid-service-or-characteristic | Invalid BLE service or characteristic ID | Protocol specific     |
-| protocolmap-zigbee-connection-timeout      | Zigbee connection timeout                     | Protocol specific |
-| protocolmap-zigbee-invalid-endpoint-or-cluster | Invalid Zigbee endpoint or cluster ID     | Protocol specific |
-| extension-transmit-invalid-data            | Invalid transmit data                         | Transmit APIs     |
-| extension-firmware-rollback                | Firmware rollback                             | Extension APIs    |
-| extension-firmware-update-failed           | Firmware update failed                        | Extension APIs    |
+| Error Type | Title | Status | Description | Category |
+| --- | --- | --- | --- | --- |
+| invalid-id | Invalid Device ID | 400 | Malformed device identifier | Generic |
+| invalid-sdf-url | Invalid SDF URL | 400 | Malformed SDF URL | Generic |
+| extension-operation-not-executed | Operation Not Executed | 424 | Skipped after an earlier operation failed | Generic |
+| sdf-model-already-registered | SDF Model Already Registered | 409 | SDF model already registered | Generic |
+| sdf-model-in-use | SDF Model In Use | 409 | SDF model in use | Generic |
+| unsupported-uri-scheme | Unsupported URI Scheme | 422 | Unsupported URI scheme | Generic |
+| property-not-readable | Property Not Readable | 400 | Property not readable | Property APIs |
+| property-not-writable | Property Not Writable | 400 | Property not writable | Property APIs |
+| property-read-failed | Property Read Failed | 500 | Property read failed | Property APIs |
+| property-write-failed | Property Write Failed | 500 | Property write failed | Property APIs |
+| event-already-enabled | Event Already Enabled | 409 | Event already enabled | Event APIs |
+| event-not-enabled | Event Not Enabled | 400 | Event not enabled | Event APIs |
+| event-not-registered | Event Not Registered | 409 | Event not registered for any data application | Event APIs |
+| trigger-already-enabled | Trigger Already Enabled | 409 | Trigger already enabled for this event | Trigger APIs |
+| protocolmap-ble-already-connected | Device Already Connected | 409 | Device already connected | Protocol specific |
+| protocolmap-ble-no-connection | No Connection Found for Device | 404 | No connection found for device | Protocol specific |
+| protocolmap-ble-connection-timeout | BLE Connection Timeout | 504 | BLE connection timeout | Protocol specific |
+| protocolmap-ble-bonding-failed | BLE Bonding Failed | 500 | BLE bonding failed | Protocol specific |
+| protocolmap-ble-connection-failed | BLE Connection Failed | 500 | BLE connection failed | Protocol specific |
+| protocolmap-ble-service-discovery-failed | BLE Service Discovery Failed | 500 | BLE service discovery failed | Protocol specific |
+| protocolmap-ble-invalid-service-or-characteristic | Invalid BLE Service or Characteristic ID | 400 | Invalid BLE service or characteristic ID | Protocol specific |
+| protocolmap-zigbee-connection-timeout | Zigbee Connection Timeout | 504 | Zigbee connection timeout | Protocol specific |
+| protocolmap-zigbee-invalid-endpoint-or-cluster | Invalid Zigbee Endpoint or Cluster ID | 400 | Invalid Zigbee endpoint or cluster ID | Protocol specific |
+| extension-transmit-invalid-data | Invalid Transmit Data | 400 | Invalid transmit data | Transmit APIs |
+| extension-firmware-rollback | Firmware Rollback | 500 | Firmware rollback | Extension APIs |
+| extension-firmware-update-failed | Firmware Update Failed | 500 | Firmware update failed | Extension APIs |
 {: #errorcodes title="Error Codes"}
 
-The appropriate HTTP status code is returned in the response.
+For a registered type, the `status` member MUST use the code in
+{{errorcodes}}. For an HTTP Problem Details response, this is also the
+HTTP response status.
+
+Use `invalid-id` or `invalid-sdf-url` for a malformed device identifier
+or SDF URL, respectively. Use 404 (Not Found) with the `about:blank` type
+when a well-formed identifier names a resource or SDF affordance that
+cannot be found.
 
 # Publish/Subscribe Interface {#pubsub}
 
@@ -2740,37 +2747,37 @@ The registration requests MUST use the template defined in {{Section 4.2 of RFC9
 
 The designated expert should verify that the specification defines when the problem type is used and that its meaning is distinct from existing problem types.
 
-IANA is requested to register the following URIs in the "NIPC Problem Type"
-registry:
+IANA is requested to register the following entries in the "NIPC Problem Type"
+registry. Append each URI fragment to the prefix above to obtain the type URI.
 
-| Problem Type URI                                                                 | Description                                  | Reference         |
-|----------------------------------------------------------------------------------|----------------------------------------------|-------------------|
-| https://www.iana.org/assignments/nipc-problem-types#invalid-id              | Invalid device ID or gateway doesn't recognize the ID | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#invalid-sdf-url         | Invalid SDF URL or SDF affordance not found   | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#extension-operation-not-executed | Operation was not executed since the previous operation failed | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#sdf-model-already-registered | SDF model already registered                  | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#sdf-model-in-use        | SDF model in use                              | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#unsupported-uri-scheme  | Unsupported URI scheme                        | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#property-not-readable   | Property not readable                         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#property-read-failed    | Property read failed                          | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#property-not-writable   | Property not writable                         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#property-write-failed   | Property write failed                         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#event-already-enabled   | Event already enabled                         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#event-not-enabled       | Event not enabled                             | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#event-not-registered    | Event not registered for any data application | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#trigger-already-enabled | Trigger already enabled for this event        | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-already-connected | Device already connected                      | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-no-connection | No connection found for device                | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-connection-timeout | BLE connection timeout                        | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-bonding-failed | BLE bonding failed                            | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-connection-failed | BLE connection failed                         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-service-discovery-failed | BLE service discovery failed                  | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-ble-invalid-service-or-characteristic | Invalid BLE service or characteristic ID      | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-zigbee-connection-timeout | Zigbee connection timeout                     | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#protocolmap-zigbee-invalid-endpoint-or-cluster | Invalid Zigbee endpoint or cluster ID         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#extension-transmit-invalid-data | Invalid transmit data                         | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#extension-firmware-rollback | Firmware rollback                             | This document   |
-| https://www.iana.org/assignments/nipc-problem-types#extension-firmware-update-failed | Firmware update failed                        | This document   |
+| URI Fragment | Title | Recommended HTTP Status Code | Description | Reference |
+| --- | --- | --- | --- | --- |
+| invalid-id | Invalid Device ID | 400 | Malformed device identifier | This document |
+| invalid-sdf-url | Invalid SDF URL | 400 | Malformed SDF URL | This document |
+| extension-operation-not-executed | Operation Not Executed | 424 | Skipped after an earlier operation failed | This document |
+| sdf-model-already-registered | SDF Model Already Registered | 409 | SDF model already registered | This document |
+| sdf-model-in-use | SDF Model In Use | 409 | SDF model in use | This document |
+| unsupported-uri-scheme | Unsupported URI Scheme | 422 | Unsupported URI scheme | This document |
+| property-not-readable | Property Not Readable | 400 | Property not readable | This document |
+| property-read-failed | Property Read Failed | 500 | Property read failed | This document |
+| property-not-writable | Property Not Writable | 400 | Property not writable | This document |
+| property-write-failed | Property Write Failed | 500 | Property write failed | This document |
+| event-already-enabled | Event Already Enabled | 409 | Event already enabled | This document |
+| event-not-enabled | Event Not Enabled | 400 | Event not enabled | This document |
+| event-not-registered | Event Not Registered | 409 | Event not registered for any data application | This document |
+| trigger-already-enabled | Trigger Already Enabled | 409 | Trigger already enabled for this event | This document |
+| protocolmap-ble-already-connected | Device Already Connected | 409 | Device already connected | This document |
+| protocolmap-ble-no-connection | No Connection Found for Device | 404 | No connection found for device | This document |
+| protocolmap-ble-connection-timeout | BLE Connection Timeout | 504 | BLE connection timeout | This document |
+| protocolmap-ble-bonding-failed | BLE Bonding Failed | 500 | BLE bonding failed | This document |
+| protocolmap-ble-connection-failed | BLE Connection Failed | 500 | BLE connection failed | This document |
+| protocolmap-ble-service-discovery-failed | BLE Service Discovery Failed | 500 | BLE service discovery failed | This document |
+| protocolmap-ble-invalid-service-or-characteristic | Invalid BLE Service or Characteristic ID | 400 | Invalid BLE service or characteristic ID | This document |
+| protocolmap-zigbee-connection-timeout | Zigbee Connection Timeout | 504 | Zigbee connection timeout | This document |
+| protocolmap-zigbee-invalid-endpoint-or-cluster | Invalid Zigbee Endpoint or Cluster ID | 400 | Invalid Zigbee endpoint or cluster ID | This document |
+| extension-transmit-invalid-data | Invalid Transmit Data | 400 | Invalid transmit data | This document |
+| extension-firmware-rollback | Firmware Rollback | 500 | Firmware rollback | This document |
+| extension-firmware-update-failed | Firmware Update Failed | 500 | Firmware update failed | This document |
 
 Each Problem Type URI is intended for use as the "type" member in Problem Details responses as described.
 
