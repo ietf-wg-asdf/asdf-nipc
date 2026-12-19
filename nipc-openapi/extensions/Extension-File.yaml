@@ -117,12 +117,9 @@ paths:
     get:
       tags:
         - NIPC API extensions
-      summary: Get the status of a file write operation
-      description: |-
-        Get the status of a file write operation. This will return
-        the status of the file write operation, including any errors
-        that may have occurred.
-      operationId: getFileWriteStatus
+      summary: Get the result of a file write operation
+      description: Retrieve the outcome of a completed file write operation.
+      operationId: getFileWriteResult
       parameters:
       - name: id
         in: path
@@ -134,28 +131,26 @@ paths:
           example: 1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30
       - name: propertyName
         in: query
-        description: |-
-          The SDF property name that needs to be written to.
+        description: The SDF global name of the property targeted by the file write.
         required: true
         schema:
           type: string
           example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/firmware"
       - name: instanceId
         in: query
-        description: |-
-          The Instance ID for the file write operation.
+        description: Instance ID of the file write operation.
         required: true
         schema:
           type: string
           format: uuid
-          example: 1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30
+          example: 02ee282c-8915-4b2e-bbd2-88966773134a
       responses:
         '204':
-          description: Success, no content
+          description: The file write completed successfully.
         default:
           description: Error response
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '../NIPC.yaml#/components/schemas/FailureResponse'
   /extensions/{id}/properties/file/status:
@@ -164,9 +159,8 @@ paths:
         - NIPC API extensions
       summary: Get the status of a file write operation
       description: |-
-        Get the status of a file write operation. This will return
-        the status of the file write operation, including any errors
-        that may have occurred.
+        Poll for progress. When the file write completes, the response
+        redirects to the result resource.
       operationId: getFileWriteStatus
       parameters:
       - name: id
@@ -179,36 +173,34 @@ paths:
           example: 1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30
       - name: propertyName
         in: query
-        description: |-
-          The SDF property name that needs to be written to.
+        description: The SDF global name of the property targeted by the file write.
         required: true
         schema:
           type: string
           example: "https://example.com/thermostat#/sdfObject/thermostat/sdfProperty/firmware"
       - name: instanceId
         in: query
-        description: |-
-          The Instance ID for the file write operation.
+        description: Instance ID of the file write operation.
         required: true
         schema:
           type: string
           format: uuid
-          example: 1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30
+          example: 02ee282c-8915-4b2e-bbd2-88966773134a
       responses:
         '200':
-          description: Success, returns the status of the file write operation.
+          description: The file write is in progress.
           content:
             application/json:
               schema:
                 $ref: './Extension-Async.yaml#/components/schemas/Extension-StatusResponse'
         '303':
-          description: See Other
+          description: The file write has completed. See the result resource for the outcome.
           headers:
             Location:
               schema:
                 type: string
                 example: /extensions/1d3b2c36-8a65-45a6-87c1-bcdbe0a32e30/properties/file?propertyName=https%3A%2F%2Fexample.com%2Fthermostat%23%2FsdfObject%2Fthermostat%2FsdfProperty%2Ffirmware&instanceId=02ee282c-8915-4b2e-bbd2-88966773134a
-              description: URL to get the file write response
+              description: URL of the file write result
           content:
             application/json:
               schema:
